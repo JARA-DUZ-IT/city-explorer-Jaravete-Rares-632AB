@@ -99,3 +99,50 @@ Contributia mea personala la acest proiect a constat in:
 * Executarea comenzilor Git pentru salvarea si incarcarea proiectului pe GitHub.
 
 **https://share.gemini.google/rqcAFwJXioHT**
+
+# Jurnal de utilizare AI - Laboratorul 5
+## Asistenta AI - Google Gemini
+
+## In realizarea acestui laborator, am folosit inteligenta artificiala Google Gemini pentru a ma ajuta in urmatoarele aspecte:
+
+- Analizarea documentelor PDF aferente Laboratorului 5 (Backend cu Express si MariaDB - Proiect City Explorer) si a fisei de laborator, cu extragerea pasilor pentru exercitiile 1-5 si a masuratorilor necesare.
+
+- Configurarea mediului de backend in directorul server: crearea fisierelor schema.sql, docker-compose.yml (container MariaDB 11), .env si package.json cu module ES si pornire automata (--watch --env-file=.env).
+
+- Adaptarea interfetei React din Laboratorul 4 la cerintele Laboratorului 5: trecerea fisierelor src/api/destinatii.js si src/App.jsx la varianta fara paginare si actualizarea panoului de statistici (src/api/statistici.js, src/components/PanouStatistici.jsx) pentru a prelua datele calculate in SQL de pe server.
+
+- Implementarea conexiunii la baza de date (server/db.js cu pool mysql2/promise) si a rutelor API din server/index.js: GET /api/destinatii (cu conversii de tip pentru id si vizitat), ruta temporara /api/ecou/:id, POST /api/destinatii (cu validare pe server 400/201), PATCH /api/destinatii/:id (cu verificare affectedRows si raspuns 404) si GET /api/destinatii/caut.
+
+- Implementarea middleware-ului de jurnalizare (server/jurnal.js cu res.on('finish') si req.originalUrl) si a rutei de raport (server/rute/jurnal.js), inclusiv testarea vulnerabilitatii de tip SQL injection si remedierea acesteia prin interogari cu parametri (?).
+
+- Pregatirea si interpretarea masuratorilor din fisa de laborator (tipuri de date din MariaDB cu tipuri.js, comportamentul CORS si cererile preflight OPTIONS, ordinea middleware-urilor, generarea celor 200 000 de randuri cu genereaza.js si analiza EXPLAIN inainte si dupa crearea indexului idx_oras).
+
+- Depanarea erorilor si problemelor de configurare intampinate pe parcurs:
+
+- Rezolvarea erorii Missing script: "dev" la pornirea interfetei prin identificarea faptului ca proiectul Vite se afla in subdirectorul app (cd app).
+
+- Rezolvarea erorii 404 pe panoul de statistici prin verificarea si montarea corecta a rutei /api/statistici din server/rute/statistici.js.
+
+- Identificarea si corectarea erorii 404 la PATCH /api/destinatii/:id, cauzata de plasarea accidentala a rutei app.patch si a routerului de jurnal in interiorul functiei app.post din server/index.js.
+
+- Rezolvarea problemei de versionare pe GitHub (aparitia fisierului server/.env si a directoarelor node_modules in repository) prin crearea unui fisier .gitignore in radacina proiectului si eliminarea lor din tracking cu git rm --cached.
+
+## Contributia si intelegerea mea:
+
+- Declar ca am inteles codul generat si explicatiile primite. Conceptele predate (arhitectura client-server-baza de date, middleware-uri Express si ordinea lor, interogari SQL cu parametri impotriva SQL injection, politica CORS, planul de executie EXPLAIN si rolul unui index) imi sunt clare.
+
+- Contributia mea personala la acest proiect a constat in:
+
+- Crearea structurii de fisiere din directorul server, pornirea containerului Docker MariaDB (docker compose up -d) si configurarea conexiunii la baza de date city_explorer in DataGrip.
+
+- Instalarea pachetelor Node.js (express, mysql2, cors), integrarea codului in fisierele de backend si frontend si rularea in paralel a bazei de date, serverului Express si interfetei Vite.
+
+- Testarea rutelor API din terminal cu curl (inclusiv teste fara express.json(), fara cors(), validari 400/201/404 si SQL injection) si verificarea aplicatiei in browser la http://localhost:5173.
+
+- Rularea scripturilor tipuri.js si genereaza.js, executarea interogarilor SQL si EXPLAIN in DataGrip, crearea indexului idx_oras si curatarea tabelei dupa masuratori.
+
+- Realizarea tuturor masuratorilor in DevTools (Network si Console) si DataGrip (inclusiv scaderea duratei de cautare de la 44 ms la 6 ms si pastrarea dimensiunii de 15 MB la ruta fara filtru), realizarea celor 6 capturi de ecran si completarea fisei de laborator.
+
+- Semnalarea erorilor aparute in terminal si browser, aplicarea corectiilor si gestionarea repository-ului Git/GitHub.
+
+**https://share.gemini.google/1wap6FlRO2mX**
